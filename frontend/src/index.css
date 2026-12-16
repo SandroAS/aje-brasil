@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
+
+  --color-ink-950: #0b1426;
+  --color-ink-900: #14213d;
+  --color-ink-800: #1f3159;
+  --color-ink-700: #2c4275;
+  --color-ink-600: #3d5694;
+  --color-ink-100: #e4e9f4;
+  --color-ink-50: #f1f4fa;
+
+  --color-gold-700: #8a6a2c;
+  --color-gold-600: #a8843f;
+  --color-gold-500: #c8a45c;
+  --color-gold-400: #d9b870;
+  --color-gold-200: #efe0b8;
+  --color-gold-100: #f7efd9;
+
+  --color-paper: #faf7f0;
+  --color-paper-2: #f3eee2;
+  --color-line: #e6dfcf;
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-paper text-ink-950 font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1, h2, h3, h4 { @apply font-serif tracking-tight; font-optical-sizing: auto; }
+  ::selection { @apply bg-gold-200 text-ink-900; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-gold-500; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-700; }
+  .card { @apply rounded-2xl border border-line bg-white shadow-[0_1px_0_rgba(20,33,61,0.03),0_8px_24px_-12px_rgba(20,33,61,0.12)]; }
+  .prose-aje {
+    @apply prose prose-slate max-w-none prose-headings:font-serif prose-headings:text-ink-900 prose-a:text-ink-700
+      prose-a:decoration-gold-500 prose-a:underline-offset-2 prose-blockquote:border-gold-500 prose-blockquote:bg-gold-100/40
+      prose-blockquote:py-1 prose-blockquote:not-italic prose-blockquote:text-ink-800 prose-strong:text-ink-900;
+  }
+  .grain {
+    background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+}
